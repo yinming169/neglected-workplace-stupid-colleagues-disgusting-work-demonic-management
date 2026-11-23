@@ -33,23 +33,48 @@ from path_utils import (
 
 
 def cmd_check_env(_args):
+    import importlib.util
     fp = get_cjk_font_properties()
+    has_ezdxf = importlib.util.find_spec("ezdxf") is not None
+    has_mpl = importlib.util.find_spec("matplotlib") is not None
+    master_index = SKILL_ROOT / "symbols" / "eplan_master_library_index.json"
     status = {
         "skill_root": str(SKILL_ROOT),
+        "python_version": sys.version.split()[0],
+        "ezdxf_installed": has_ezdxf,
+        "matplotlib_installed": has_mpl,
         "template_ready_dxf": TEMPLATE_READY_DXF.exists(),
         "symbols_134_dxf": SYMBOLS_134_DXF.exists(),
         "mengge_catalog_json": MENGGE_CATALOG_JSON.exists(),
+        "eplan_master_library_index_json": master_index.exists(),
         "circuit_patterns_json": CIRCUIT_PATTERNS_JSON.exists(),
         "cjk_font": fp.get_file() or fp.get_name(),
         "accoreconsole_detected": Path(find_accoreconsole()).exists(),
     }
     print(json.dumps(status, ensure_ascii=False, indent=2))
     ok = all([
+        status["ezdxf_installed"],
+        status["matplotlib_installed"],
         status["template_ready_dxf"],
         status["symbols_134_dxf"],
         status["mengge_catalog_json"],
     ])
     sys.exit(0 if ok else 1)
+
+
+def cmd_report(args):
+    from eplan_reports_generator import generate_report_dxf
+    payload = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    res = generate_report_dxf(args.type, payload, Path(args.out).resolve())
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+def cmd_export_2007(args):
+    from dxf_2007_exporter import rebuild_to_autocad_2007
+    src_p = Path(args.src).resolve()
+    out_p = Path(args.out).resolve() if args.out else src_p
+    res = rebuild_to_autocad_2007(src_p, out_p, dxf_version=args.version)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
 def render_dxf_to_pdf(dxf_path: Path, pdf_path: Path):
@@ -256,6 +281,18 @@ def main():
     p_smp.add_argument("--track", choices=["primary", "secondary", "all"], default="all")
     p_smp.add_argument("--out-dir", type=str, default="output/samples")
     p_smp.set_defaults(func=cmd_samples)
+
+    p_rep = sub.add_parser("report", help="生成 EPLAN 规范端子图表、封面、目录与成套清单 (AutoCAD 2007 DXF)")
+    p_rep.add_argument("--type", required=True, choices=["cover", "toc", "parts", "bom", "cabinet", "cable", "wires", "terminal"])
+    p_rep.add_argument("--json", required=True, help="报表数据 JSON 路径")
+    p_rep.add_argument("--out", required=True, help="输出 DXF 路径")
+    p_rep.set_defaults(func=cmd_report)
+
+    p_exp = sub.add_parser("export-2007", help="将已有 DXF 转为 AutoCAD 2007 (AC1021) 零错兼容格式")
+    p_exp.add_argument("src", help="源 DXF 文件路径")
+    p_exp.add_argument("--out", help="输出 DXF 文件路径（默认覆盖原文件）")
+    p_exp.add_argument("--version", default="R2007", choices=["R12", "R2000", "R2004", "R2007", "R2010", "R2018"])
+    p_exp.set_defaults(func=cmd_export_2007)
 
     args = parser.parse_args()
     args.func(args)

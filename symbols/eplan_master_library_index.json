@@ -1,0 +1,239 @@
+{
+  "symbol_libraries": [
+    {
+      "tier": "Tier1_主库",
+      "library": "猛哥专用符号库.sdb",
+      "symbol_eod_kb": 766.4,
+      "variant_eod_kb": 4690.6,
+      "approx_symbols": 37,
+      "zh_labels_count": 37,
+      "sample_zh": [
+        "07-15-01",
+        "端子",
+        "03-02-02",
+        "光栅",
+        "04-01-12",
+        "警报器",
+        "08-10-09",
+        "运算放大器",
+        "06-04-01",
+        "熔断器端子",
+        "电位计",
+        "旧电容器"
+      ]
+    },
+    {
+      "tier": "Tier2_IEC多线",
+      "library": "IEC_symbol.sdb",
+      "symbol_eod_kb": 870.2,
+      "variant_eod_kb": 5193.5,
+      "approx_symbols": 37,
+      "zh_labels_count": 37,
+      "sample_zh": [
+        "端子",
+        "03-02-02",
+        "光栅",
+        "警报器",
+        "08-10-09",
+        "运算放大器",
+        "熔断器端子",
+        "电位计",
+        "旧电容器",
+        "插座 (占位符)",
+        "晶闸管",
+        "电源"
+      ]
+    },
+    {
+      "tier": "Tier2_IEC单线",
+      "library": "IEC_single_symbol.sdb",
+      "symbol_eod_kb": 878.1,
+      "variant_eod_kb": 4743.3,
+      "approx_symbols": 22,
+      "zh_labels_count": 22,
+      "sample_zh": [
+        "光栅",
+        "警报器",
+        "08-10-09",
+        "运算放大器",
+        "熔断器端子",
+        "插座 (占位符)",
+        "晶闸管(占位符)",
+        "电源",
+        "插头,三极,03-03-08",
+        "隔离开关",
+        "风机(占位符)",
+        "变压器,滑环变压器"
+      ]
+    },
+    {
+      "tier": "Tier2_国标多线",
+      "library": "GB_symbol.sdb",
+      "symbol_eod_kb": 695.1,
+      "variant_eod_kb": 4360.0,
+      "approx_symbols": 6,
+      "zh_labels_count": 6,
+      "sample_zh": [
+        "端子",
+        "03-02-02",
+        "光栅",
+        "警报器",
+        "08-10-09",
+        "运算放大器"
+      ]
+    },
+    {
+      "tier": "Tier2_国标单线",
+      "library": "GB_single_symbol.sdb",
+      "symbol_eod_kb": 707.4,
+      "variant_eod_kb": 4446.9,
+      "approx_symbols": 6,
+      "zh_labels_count": 6,
+      "sample_zh": [
+        "端子",
+        "03-02-02",
+        "光栅",
+        "警报器",
+        "08-10-09",
+        "运算放大器"
+      ]
+    },
+    {
+      "tier": "Tier3_特殊连接",
+      "library": "SPECIAL.sdb",
+      "symbol_eod_kb": 347.6,
+      "variant_eod_kb": 1466.6,
+      "approx_symbols": 22,
+      "zh_labels_count": 22,
+      "sample_zh": [
+        "端子排定义",
+        "插头定义",
+        "符号连接点",
+        "跳线",
+        "十字接头",
+        "角",
+        "对角连接",
+        "T 节点,线束",
+        "部件定义点",
+        "已删除的对象",
+        "电位定义点",
+        "分配器(流体)"
+      ]
+    },
+    {
+      "tier": "Tier3_端子图形",
+      "library": "GRAPHICS.sdb",
+      "symbol_eod_kb": 161.0,
+      "variant_eod_kb": 240.6,
+      "approx_symbols": 68,
+      "zh_labels_count": 68,
+      "sample_zh": [
+        "代表电缆的图形符号",
+        "代表导线的图形符号",
+        "代表盖板的图形符号",
+        "图形",
+        "端子配件",
+        "端子类型 100",
+        "端子类型 101",
+        "端子类型 102",
+        "端子类型 103",
+        "端子类型 104",
+        "端子类型 105",
+        "端子类型 106"
+      ]
+    }
+  ],
+  "frames_catalog": [
+    {
+      "file": "FN1_001.fn1",
+      "size_mm": "419x293",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_002.fn1",
+      "size_mm": "418x293",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_003.fn1",
+      "size_mm": "473x422",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_005.fn1",
+      "size_mm": "777x540",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_006.fn1",
+      "size_mm": "777x540",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_010.fn1",
+      "size_mm": "1186x836",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "FN1_013.fn1",
+      "size_mm": "419x294",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A2_001.fn1",
+      "size_mm": "587x413",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A2_002.fn1",
+      "size_mm": "587x413",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A3_001.fn1",
+      "size_mm": "413x290",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A3_002.fn1",
+      "size_mm": "418x294",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A4_001.fn1",
+      "size_mm": "203x290",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    },
+    {
+      "file": "GB_A4_002.fn1",
+      "size_mm": "208x294",
+      "desc": "",
+      "cols": 0,
+      "rows": 0
+    }
+  ]
+}
