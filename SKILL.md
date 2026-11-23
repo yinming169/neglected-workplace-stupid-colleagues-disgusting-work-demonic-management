@@ -52,7 +52,7 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 ### 4 步工作流
 
 1. **解析输入 → 生成标准 IR JSON**
-   - 若为**文字需求**：直接调用统一 CLI（自动解析功率、变压器容量、$K_u$ 起动判据、电流、断路器与电缆规格），或先按 `references/circuit_ir_schema.json` 输出结构化 IR JSON。
+   - 若为**文字需求**：直接调用统一 CLI（自动解析功率、变压器容量、`Ku` 起动判据、电流、断路器与电缆规格），或先按 `references/circuit_ir_schema.json` 输出结构化 IR JSON。
    - 若为**照片 / 手绘草图 / PDF 截图**：先确认方向（0°/90°/180°/270°），过滤水印，按 `references/circuit_ir_schema.json` 提取拓扑、器件位号、型号规格、端子/线号及不确定字段（标 `?`），保存为 `circuit_ir.json`。
 2. **调用统一 CLI 生成 DXF + PDF 预览 + 自动自审**
    ```bash
@@ -97,7 +97,7 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 4. **核心电气安全铁律**：
    - CT 二次侧严禁开路且须一点接地；PT 二次侧严禁短路（额定 100 V）。
    - TN-S 双电源/备自投的进线、母联与 ATSE 均须为 **4P** 开关，PLC 测控配在线式 UPS（典型 2 kV·A）。
-   - 电机起动方式遵循 $K_u = 0.75 + 0.25 \cdot S/P$ 判据（$K_u \ge 6$ 允许直起；$4 \le K_u < 6$ 推荐降压起动；$K_u < 4$ 推荐软起/变频）。
+   - 电机起动方式遵循 `Ku = 0.75 + 0.25 × S/P` 判据（`Ku ≥ 6` 允许直起；`4 ≤ Ku < 6` 推荐降压起动；`Ku < 4` 推荐软起/变频）。
    - 电机型号格式为 `Y-112M-4`（功率另标，严禁写成 `Y-112M-4.4`）。
 5. **零碰撞自审闭环**：每次出图必须通过 `scripts/cad_strict_auditor.py` 审查，确保 **0 文字重叠、0 文字压线、0 导线穿框、0 图框越界**；若检出冲突，先调整坐标重新生成再交付。
 6. **AutoCAD 2007 兼容与无 CAD 开源引擎**：基于开源 `ezdxf`（MIT），CLI 生成的所有新图纸与 EPLAN 报表均自动通过 `scripts/dxf_2007_exporter.py` 重建为 **AutoCAD 2007 (`AC1021`) + UTF-8 + `simplex.shx/gbcbig.shx`** 并通过 `doc.audit()` 零错校验（仓库内既有静态 `examples/dxf/` 模板原件为 `AC1024`，如需在 AutoCAD 2007 直接打开可先运行 `export-2007` 转换）。
