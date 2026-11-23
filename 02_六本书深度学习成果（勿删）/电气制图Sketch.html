@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电气制图本地 Sketch · 基础文件深度学习成果</title>
+<style>
+body{margin:0;padding:28px;background:#f7f8fa;color:#1f2328;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1{font-size:22px;font-weight:600;margin:0 0 6px} h2{font-size:17px;font-weight:600;margin:28px 0 10px;border-bottom:1px solid #e3e6ea;padding-bottom:6px}
+h3{font-size:14px;font-weight:600;margin:18px 0 8px} p.lead{color:#57606a;margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.pill{background:#eef4ff;border:1px solid #c8dcff;border-radius:14px;padding:4px 12px;font-size:12px;color:#0c447c}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px} th,td{border:1px solid #e3e6ea;padding:7px 9px;text-align:left} th{background:#f2f5f9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;overflow:hidden}
+.card img{width:100%;height:120px;object-fit:contain;background:#fff;display:block}
+.card .cap{padding:7px 9px;font-size:11px;color:#3f4854;word-break:break-all}
+.sheets img{width:100%;border:1px solid #e3e6ea;background:#fff;margin-bottom:12px}
+ul.rules{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:14px 14px 14px 30px}
+ul.rules li{margin-bottom:6px;font-size:12.5px}
+.src{color:#7a828e;font-size:11px}
+footer{margin-top:30px;color:#7a828e;font-size:12px;border-top:1px solid #e3e6ea;padding-top:14px}
+</style></head><body>
+<h1>电气制图本地 Sketch</h1>
+<p class="lead">6 份基础文件深度学习成果 · 离线本地文件 · 可直接双击打开，不依赖网络</p>
+<div class="bar"><span class="pill">OCR 全文 55 页</span><span class="pill">OCR 规则 118 条</span>
+<span class="pill">PDF 6 份</span>
+<span class="pill">4023 页</span>
+<span class="pill">图源 451 张</span>
+<span class="pill">规则线索 670 条</span>
+<span class="pill">标准符号块 65 个</span>
+<span class="pill">本机 AutoCAD 2018 已验证</span>
+</div>
+<h2>1. 主文件说明</h2><ul class="rules">
+<li><b>扫描书全文.html</b>：两本扫描型书 55 页 OCR 全文离线检索；<b>ocr/ocr-rules.md</b> 为从中抽取的 118 条规则线索。</li>
+<li><b>rules/视觉精读笔记.md</b>：10 页高清视觉精读结论（谐波、断路器脱扣器、绕组、降压起动等）。</li>
+<li><b>全页索引.html</b>：4023 页全量页面图索引，可按书/类别/页码筛选浏览；<b>fullpages/</b> 与 <b>fullimages/</b> 为全量页面图与嵌入图。</li>
+<li><b>电气制图Sketch.html</b>（本文件）：离线知识库，含规则、图源图集、符号库与索引。</li>
+<li><b>电气制图Sketch.svg</b>：A2 矢量草图，把图框、规则要点、代表符号与图源排在一张图上，可用浏览器或支持 SVG 的工具打开。</li>
+<li><b>rules/规则总览.md</b>：人工归纳的可用规则（开关柜制作 / 电气制图 / 元器件 / 配电 / 电机拖动），每条带来源书页。</li>
+<li><b>symbols/standard-symbols.dxf</b>：65 个可直接 INSERT 的 CAD 标准符号块；<b>NERIN-A2-frame.dxf</b> 为用户院标图框。</li>
+<li><b>images/</b> 451 张提取图源、<b>sheets/</b> 5 张图集、<b>text/</b> 6 本书全文文本。</li></ul>
+<h2>2. 基础文件索引</h2><table><tr><th>文件</th><th>页数</th><th>模式</th><th>文本量</th><th>目录条目</th><th>图源</th></tr>
+<tr><td>低压成套开关设备的原理及其控制技术</td><td>445</td><td>image-dominant</td><td>51175</td><td>0</td><td>76</td></tr>
+<tr><td>电气控制工程师手册</td><td>571</td><td>image-dominant</td><td>268400</td><td>324</td><td>104</td></tr>
+<tr><td>常用低压供配电设备选型与安装技术手册</td><td>1684</td><td>text-rich</td><td>1616726</td><td>148</td><td>81</td></tr>
+<tr><td>GBT_24275_2019</td><td>38</td><td>text-rich</td><td>37213</td><td>0</td><td>38</td></tr>
+<tr><td>工业与民用配电设计手册第三版</td><td>1039</td><td>text-rich</td><td>1311753</td><td>588</td><td>79</td></tr>
+<tr><td>电机与拖动基础</td><td>246</td><td>image-dominant</td><td>32061</td><td>239</td><td>73</td></tr>
+</table>
+<h2>3. 规则线索（按主题，自动抽取，带来源）</h2>
+<h3>开关柜结构与制造</h3><ul class="rules">
+<li><b>GBT_24275_2019 p.4</b>：———增加了隔离中关于挡板、隔板和维护可接近性的要求（见６．３．２）</li>
+<li><b>GBT_24275_2019 p.4</b>：———修改了外壳防护等级要求（见６．４，２００９年版的７．３．６）</li>
+<li><b>GBT_24275_2019 p.4</b>：———增加了挡板和外壳的防护等级要求（见６．６．２．３）</li>
+<li><b>GBT_24275_2019 p.6</b>：本标准规定了低压固定封闭式成套开关设备和控制设备（成套设备）的分类、使用条件、结构和性能</li>
+<li><b>GBT_24275_2019 p.8</b>：如果没有其他规定，工业用途的成套设备一般在污染等级３环境中使用</li>
+<li><b>GBT_24275_2019 p.8</b>：成套设备安装地点的海拔不得超过２０００ｍ</li>
+<li><b>GBT_24275_2019 p.8</b>：这类特殊使用条件，制造商应遵守适用的特殊要求或与用户签订专门的协议</li>
+<li><b>GBT_24275_2019 p.8</b>：如果运输、存放和安装条件，例如温度和湿度条件与５．１中的规定不符时，应由成套设备制造商与</li>
+<li><b>GBT_24275_2019 p.9</b>：成套设备应根据产品用途和用户的具体需求进行设计，并符合ＧＢ／Ｔ７２５１．１—２０１３的要求</li>
+<li><b>GBT_24275_2019 p.9</b>：柜（箱）体应有足够的强度和刚度，坚固耐用，能够承受成套设备内元件在正常使用及短路时所产生</li>
+<li><b>GBT_24275_2019 p.9</b>：所有的外壳或隔板包括门的闭锁器件等，应具有足够的机械强度以能够承受正常使用时所遇到的</li>
+<li><b>GBT_24275_2019 p.9</b>：成套设备的外壳应由满足ＧＢ／Ｔ２０６４１—２０１４中第９章所规定的试验项目，能够承受使用条件下</li>
+</ul>
+<h3>配电设计与回路</h3><ul class="rules">
+<li><b>GBT_24275_2019 p.4</b>：———修改了故障保护的要求（见６．６．３，２００９年版的７．５．２）</li>
+<li><b>GBT_24275_2019 p.4</b>：———增加了外接导线端子的要求和验证（见６．９、８．８）</li>
+<li><b>GBT_24275_2019 p.9</b>：柜（箱）体应有足够的强度和刚度，坚固耐用，能够承受成套设备内元件在正常使用及短路时所产生</li>
+<li><b>GBT_24275_2019 p.10</b>：所有的外壳或隔板包括门的闭锁装置和铰链，应具有足够的机械强度以承受正常使用和短路条件</li>
+<li><b>GBT_24275_2019 p.10</b>：电缆密封板、可移式覆板和手柄不应包括在外形标称尺寸中，但这些尺寸应包括在制造商的文</li>
+<li><b>GBT_24275_2019 p.11</b>：成套设备可以利用隔板划分成若干个隔室，如：母线隔室、单元隔室、电缆隔室，以满足下列要求：</li>
+<li><b>GBT_24275_2019 p.11</b>：金属隔板应与保护导体有效连接</li>
+<li><b>GBT_24275_2019 p.12</b>：利用钢制铰链作为保护接地措施时应镀锌或镀铬，如铰链与门和外壳采用点焊连接，则不能因焊接</li>
+<li><b>GBT_24275_2019 p.12</b>：当成套设备采用双电源及以上供电系统时，根据成套设备运行的需要，应提供主开关操作的相互联</li>
+<li><b>GBT_24275_2019 p.12</b>：相同的功能单元应具有互换性，即使在短路事故发生之后，其互换性也不会破坏</li>
+<li><b>GBT_24275_2019 p.13</b>：对于裸带电导体和端子（例如，母线、装置和电缆接头的连接处）其电气间隙和爬电距离至少应符合</li>
+<li><b>GBT_24275_2019 p.14</b>：成套设备应包含保护措施并依据ＧＢ／Ｔ１６８９５．２１进行安装</li>
+</ul>
+<h3>元器件选型与应用</h3><ul class="rules">
+<li><b>GBT_24275_2019 p.6</b>：本标准适用于额定电压交流不超过１０００Ｖ或额定电压直流不超过１５００Ｖ，作为电能分配、电动</li>
+<li><b>GBT_24275_2019 p.11</b>：隔室之间开孔应确保熔断器、断路器在分断时产生的电弧或游离气体不影响相邻隔室功能单元的</li>
+<li><b>GBT_24275_2019 p.13</b>：ｂ作为例外，对于额定绝缘电压１２７Ｖ、２０８Ｖ、４１５Ｖ、４４０Ｖ、６６０Ｖ／６９０Ｖ和８３０Ｖ，可采用分别对应于：１２５Ｖ、</li>
+<li><b>GBT_24275_2019 p.15</b>：的最大额定工作电流犐ｅ，或者，如果器件的额定工作电流小于或等于１６Ａ，则采用特别设计的等效的电</li>
+<li><b>GBT_24275_2019 p.16</b>：应按成套设备中所有电路的最大额定绝缘电压和最大额定冲击耐受电压与带电部分绝缘</li>
+<li><b>GBT_24275_2019 p.17</b>：用于灭弧和继电器延时动作的小电容器，不应认为是有危险的设备</li>
+<li><b>GBT_24275_2019 p.18</b>：电器元件有关参数的额定值和整定值应符合设计文件的规定，其选用的过电压类别应与所在的电</li>
+<li><b>GBT_24275_2019 p.18</b>：安装在电路中的器件其额定绝缘电压和额定冲击耐受电压，应等于或高于此电路规定的相应的值</li>
+<li><b>GBT_24275_2019 p.18</b>：分断能力不足以承受安装场合可能出现的应力时，应使用限流保护器件来保护，例如熔断器或断路器</li>
+<li><b>GBT_24275_2019 p.18</b>：成套设备中指示灯和按钮的颜色应根据其用途按ＧＢ／Ｔ４０２５的规定选用，见表４</li>
+<li><b>GBT_24275_2019 p.18</b>：表４ 安全色标及常用的按钮、指示灯、导线颜色</li>
+<li><b>GBT_24275_2019 p.19</b>：注１：交替按压改变功能的按钮用白、灰、黑色按钮，不建议使用黄、绿、红色按钮</li>
+</ul>
+<h3>电机与拖动</h3><ul class="rules">
+<li><b>GBT_24275_2019 p.12</b>：装有铰链的门应承受４倍于它本身质量（但不小于１０ｋｇ）的载荷，或按制造商给出的最大允许负载</li>
+<li><b>GBT_24275_2019 p.18</b>：开关器件和元件的配合，例如，电机起动器同短路保护电器的配合，应符合相关的国家标准</li>
+<li><b>GBT_24275_2019 p.18</b>：起动／接通，应优先使用白色</li>
+<li><b>GBT_24275_2019 p.21</b>：线）应根据每个单元内相关短路保护电器在负载侧衰减后的短路应力来评估，所提供的这些导体的布置</li>
+<li><b>工业与民用配电设计手册第三版 p.10</b>：二、电动机起动时在自己电系统中引起电压下降时的电压允许值</li>
+<li><b>工业与民用配电设计手册第三版 p.10</b>：四、选择降压起动电器需要满足的基本条</li>
+<li><b>工业与民用配电设计手册第三版 p.14</b>：二、导线和电缆在断续负载和短时负载下的允许载</li>
+<li><b>工业与民用配电设计手册第三版 p.17</b>：验瞬动元件时，还应考虑起动电流的非周期分量</li>
+<li><b>工业与民用配电设计手册第三版 p.18</b>：定功率或额定容量，应换算为统一负载持续率下的有功功率，即设备功率Pe</li>
+<li><b>工业与民用配电设计手册第三版 p.18</b>：当采用需要系数法计算负荷时，应统一换算到负载持续率E 为259毛下的有功功率</li>
+<li><b>工业与民用配电设计手册第三版 p.18</b>：当采用利用系数法计算负荷时，应统一换算到负载持续率ε 为100% 下的有功功率</li>
+<li><b>工业与民用配电设计手册第三版 p.31</b>：转子电动机一般不大于2 倍，直流电动机为1. 5 -</li>
+</ul>
+<h3>电气制图与图面规范</h3><ul class="rules">
+<li><b>GBT_24275_2019 p.22</b>：的排列、颜色或符号，应由成套设备制造商负责，并且，应与接线图和原理图上的标志一致</li>
+<li><b>GBT_24275_2019 p.22</b>：外部保护导体的端子应标记，例如图形符号</li>
+<li><b>GBT_24275_2019 p.37</b>：ｂ） 成套设备内的电器元件应在靠近该元件的明显位置标出该元件的文字符号，各电路的导线端</li>
+<li><b>GBT_24275_2019 p.37</b>：头也应标志相应的文字符号，所有文字符号应与提供的图纸上的符号一致</li>
+<li><b>工业与民用配电设计手册第三版 p.82</b>：动或软起动，由于起动电流减小，柴油发电机容量也按相应比例减小</li>
+<li><b>工业与民用配电设计手册第三版 p.110</b>：风口的有效面积不能满足上述比例要求时，可适当加大出风窗有效面积，使进风窗有效面积</li>
+<li><b>工业与民用配电设计手册第三版 p.271</b>：荷率时可用此数据表按比例计算，当功率因数低于0.5 时，电压损失可按下式估算</li>
+<li><b>工业与民用配电设计手册第三版 p.318</b>：虑负荷电流不变，由于过渡电阻或故障点在线圈内部等原因，使短路电流减少时，制动和工作安匣是按比例沿着</li>
+<li><b>工业与民用配电设计手册第三版 p.319</b>：BCD- 32A 差动保护系按比例制动和二次谐</li>
+<li><b>工业与民用配电设计手册第三版 p.390</b>：图7 - 49 为交流操作电源中自动重合闸装置的接线图，它属于机械式、不对应起动方</li>
+<li><b>工业与民用配电设计手册第三版 p.392</b>：注:1.如选用微机小接地电流选线装置时，按虚线框内修改接线，具体的设备端子号根据设备选型定</li>
+<li><b>工业与民用配电设计手册第三版 p.443</b>：如选用微机小电流接地选线装置时，按虚线框内修改接线，具体的设备端子号根据设备选型定</li>
+</ul>
+<p class="src">完整 670 条见 rules/rules-extracted.json；人工归纳版见 rules/规则总览.md。自动条目仅作线索，正式采用前须回原书核对。</p>
+<h2>4. 关键扫描页细读（整页图片视觉读取）</h2><div class="grid">
+<div class="card"><img src="images/低压成套开关设备的原理及其控制技术/p0033_96.png" alt=""><div class="cap">PDF p.33 动/热稳定与 MNS 四极主母线</div></div>
+<div class="card"><img src="images/低压成套开关设备的原理及其控制技术/p0089_264.png" alt=""><div class="cap">PDF p.89 RS / SGR / ZS 接地故障检测</div></div>
+<div class="card"><img src="images/低压成套开关设备的原理及其控制技术/p0221_660.png" alt=""><div class="cap">PDF p.221 电流互感器变比与准确度等级</div></div>
+<div class="card"><img src="images/电气控制工程师手册/p0064_219.jpeg" alt=""><div class="cap">PDF p.64 电动机控制图：图框分区与位号线号</div></div>
+<div class="card"><img src="images/工业与民用配电设计手册第三版/p0401_7816.png" alt=""><div class="cap">PDF p.401 备自投二次接线分图</div></div>
+<div class="card"><img src="images/电机与拖动基础/p0037_100.png" alt=""><div class="cap">PDF p.37 直流电机定子结构</div></div>
+</div>
+<h2>5. 图源图集（451 张中抽取的 72 张代表页）</h2><div class="sheets">
+<img src="sheets/figure_sheet_1.png" alt="figure_sheet_1.png">
+<img src="sheets/figure_sheet_2.png" alt="figure_sheet_2.png">
+<img src="sheets/figure_sheet_3.png" alt="figure_sheet_3.png">
+<img src="sheets/figure_sheet_4.png" alt="figure_sheet_4.png">
+<img src="sheets/figure_sheet_5.png" alt="figure_sheet_5.png">
+</div>
+<h2>6. 标准符号库（65 个 CAD 块）</h2><div class="grid">
+<div class="card"><img src="symbols/CCSYM00200102.svg" alt=""><div class="cap">CCSYM00200102</div></div>
+<div class="card"><img src="symbols/CCSYM00200202.svg" alt=""><div class="cap">CCSYM00200202</div></div>
+<div class="card"><img src="symbols/CCSYM00400102.svg" alt=""><div class="cap">CCSYM00400102</div></div>
+<div class="card"><img src="symbols/CCSYM00500102.svg" alt=""><div class="cap">CCSYM00500102</div></div>
+<div class="card"><img src="symbols/CCSYM00600101.svg" alt=""><div class="cap">CCSYM00600101</div></div>
+<div class="card"><img src="symbols/CCSYM00800102.svg" alt=""><div class="cap">CCSYM00800102</div></div>
+<div class="card"><img src="symbols/CCSYM01000102.svg" alt=""><div class="cap">CCSYM01000102</div></div>
+<div class="card"><img src="symbols/CCSYM01100102.svg" alt=""><div class="cap">CCSYM01100102</div></div>
+<div class="card"><img src="symbols/CCSYM01102002.svg" alt=""><div class="cap">CCSYM01102002</div></div>
+<div class="card"><img src="symbols/COIL01.svg" alt=""><div class="cap">COIL01</div></div>
+<div class="card"><img src="symbols/DYDQ0201.svg" alt=""><div class="cap">DYDQ0201</div></div>
+<div class="card"><img src="symbols/DYDQ0801.svg" alt=""><div class="cap">DYDQ0801</div></div>
+<div class="card"><img src="symbols/EARTH01.svg" alt=""><div class="cap">EARTH01</div></div>
+<div class="card"><img src="symbols/FUSE01H.svg" alt=""><div class="cap">FUSE01H</div></div>
+<div class="card"><img src="symbols/GB2_DIRECTION_ARROW.svg" alt=""><div class="cap">GB2_DIRECTION_ARROW</div></div>
+<div class="card"><img src="symbols/GB2_THERMAL_ELEMENT.svg" alt=""><div class="cap">GB2_THERMAL_ELEMENT</div></div>
+<div class="card"><img src="symbols/GB3_CROSSING_NO_CONNECT.svg" alt=""><div class="cap">GB3_CROSSING_NO_CONNECT</div></div>
+<div class="card"><img src="symbols/GB3_DISCONNECTABLE_TERMINAL.svg" alt=""><div class="cap">GB3_DISCONNECTABLE_TERMINAL</div></div>
+<div class="card"><img src="symbols/GB3_EARTH.svg" alt=""><div class="cap">GB3_EARTH</div></div>
+<div class="card"><img src="symbols/GB3_PROTECTIVE_EARTH.svg" alt=""><div class="cap">GB3_PROTECTIVE_EARTH</div></div>
+<div class="card"><img src="symbols/GB3_T_JUNCTION.svg" alt=""><div class="cap">GB3_T_JUNCTION</div></div>
+<div class="card"><img src="symbols/GB3_TERMINAL.svg" alt=""><div class="cap">GB3_TERMINAL</div></div>
+<div class="card"><img src="symbols/GB4_CAPACITOR.svg" alt=""><div class="cap">GB4_CAPACITOR</div></div>
+<div class="card"><img src="symbols/GB4_INDUCTOR.svg" alt=""><div class="cap">GB4_INDUCTOR</div></div>
+<div class="card"><img src="symbols/GB4_POLAR_CAPACITOR.svg" alt=""><div class="cap">GB4_POLAR_CAPACITOR</div></div>
+<div class="card"><img src="symbols/GB4_RESISTOR.svg" alt=""><div class="cap">GB4_RESISTOR</div></div>
+<div class="card"><img src="symbols/GB4_VARIABLE_RESISTOR.svg" alt=""><div class="cap">GB4_VARIABLE_RESISTOR</div></div>
+<div class="card"><img src="symbols/GB6_CURRENT_TRANSFORMER.svg" alt=""><div class="cap">GB6_CURRENT_TRANSFORMER</div></div>
+<div class="card"><img src="symbols/GB6_GENERATOR.svg" alt=""><div class="cap">GB6_GENERATOR</div></div>
+<div class="card"><img src="symbols/GB6_MOTOR.svg" alt=""><div class="cap">GB6_MOTOR</div></div>
+<div class="card"><img src="symbols/GB6_TRANSFORMER_2W.svg" alt=""><div class="cap">GB6_TRANSFORMER_2W</div></div>
+<div class="card"><img src="symbols/GB6_TRANSFORMER_3W.svg" alt=""><div class="cap">GB6_TRANSFORMER_3W</div></div>
+<div class="card"><img src="symbols/GB6_VOLTAGE_TRANSFORMER.svg" alt=""><div class="cap">GB6_VOLTAGE_TRANSFORMER</div></div>
+<div class="card"><img src="symbols/GB8_AMMETER.svg" alt=""><div class="cap">GB8_AMMETER</div></div>
+<div class="card"><img src="symbols/GB8_ENERGY_METER.svg" alt=""><div class="cap">GB8_ENERGY_METER</div></div>
+<div class="card"><img src="symbols/GB8_LAMP.svg" alt=""><div class="cap">GB8_LAMP</div></div>
+<div class="card"><img src="symbols/GB8_VOLTMETER.svg" alt=""><div class="cap">GB8_VOLTMETER</div></div>
+<div class="card"><img src="symbols/GB8_WATTMETER.svg" alt=""><div class="cap">GB8_WATTMETER</div></div>
+<div class="card"><img src="symbols/IEC_S00227_MAKE_CONTACT.svg" alt=""><div class="cap">IEC_S00227_MAKE_CONTACT</div></div>
+<div class="card"><img src="symbols/IEC_S00229_BREAK_CONTACT.svg" alt=""><div class="cap">IEC_S00229_BREAK_CONTACT</div></div>
+<div class="card"><img src="symbols/IEC_S00230_CHANGEOVER.svg" alt=""><div class="cap">IEC_S00230_CHANGEOVER</div></div>
+<div class="card"><img src="symbols/IEC_S00243_DELAY_ON.svg" alt=""><div class="cap">IEC_S00243_DELAY_ON</div></div>
+<div class="card"><img src="symbols/IEC_S00244_DELAY_OFF.svg" alt=""><div class="cap">IEC_S00244_DELAY_OFF</div></div>
+<div class="card"><img src="symbols/IEC_S00253_MANUAL_SWITCH.svg" alt=""><div class="cap">IEC_S00253_MANUAL_SWITCH</div></div>
+<div class="card"><img src="symbols/IEC_S00254_PUSHBUTTON_NO.svg" alt=""><div class="cap">IEC_S00254_PUSHBUTTON_NO</div></div>
+<div class="card"><img src="symbols/IEC_S00255_PUSHBUTTON_NC.svg" alt=""><div class="cap">IEC_S00255_PUSHBUTTON_NC</div></div>
+<div class="card"><img src="symbols/IEC_S00258_ESTOP.svg" alt=""><div class="cap">IEC_S00258_ESTOP</div></div>
+<div class="card"><img src="symbols/IEC_S00259_POSITION_NO.svg" alt=""><div class="cap">IEC_S00259_POSITION_NO</div></div>
+<div class="card"><img src="symbols/IEC_S00284_CONTACTOR_NO.svg" alt=""><div class="cap">IEC_S00284_CONTACTOR_NO</div></div>
+<div class="card"><img src="symbols/IEC_S00286_CONTACTOR_NC.svg" alt=""><div class="cap">IEC_S00286_CONTACTOR_NC</div></div>
+<div class="card"><img src="symbols/IEC_S00287_CIRCUIT_BREAKER.svg" alt=""><div class="cap">IEC_S00287_CIRCUIT_BREAKER</div></div>
+<div class="card"><img src="symbols/IEC_S00290_DISCONNECTOR.svg" alt=""><div class="cap">IEC_S00290_DISCONNECTOR</div></div>
+<div class="card"><img src="symbols/IEC_S00295_THREE_POLE.svg" alt=""><div class="cap">IEC_S00295_THREE_POLE</div></div>
+<div class="card"><img src="symbols/IEC_S00297_STARTER.svg" alt=""><div class="cap">IEC_S00297_STARTER</div></div>
+<div class="card"><img src="symbols/IEC_S00305_COIL.svg" alt=""><div class="cap">IEC_S00305_COIL</div></div>
+<div class="card"><img src="symbols/IEC_S00311_SLOW_RELEASE.svg" alt=""><div class="cap">IEC_S00311_SLOW_RELEASE</div></div>
+<div class="card"><img src="symbols/IEC_S00327_MEASURING_RELAY.svg" alt=""><div class="cap">IEC_S00327_MEASURING_RELAY</div></div>
+<div class="card"><img src="symbols/IEC_S00342_OVERCURRENT.svg" alt=""><div class="cap">IEC_S00342_OVERCURRENT</div></div>
+<div class="card"><img src="symbols/IEC_S00363_FUSE.svg" alt=""><div class="cap">IEC_S00363_FUSE</div></div>
+<div class="card"><img src="symbols/IEC_S00368_FUSE_SWITCH.svg" alt=""><div class="cap">IEC_S00368_FUSE_SWITCH</div></div>
+<div class="card"><img src="symbols/IEC_S00370_FUSE_DISCONNECTOR.svg" alt=""><div class="cap">IEC_S00370_FUSE_DISCONNECTOR</div></div>
+<div class="card"><img src="symbols/IEC_S00373_SURGE_ARRESTER.svg" alt=""><div class="cap">IEC_S00373_SURGE_ARRESTER</div></div>
+<div class="card"><img src="symbols/IEC_S01413_MULTIFUNCTION.svg" alt=""><div class="cap">IEC_S01413_MULTIFUNCTION</div></div>
+<div class="card"><img src="symbols/LHB1.svg" alt=""><div class="cap">LHB1</div></div>
+<div class="card"><img src="symbols/NEWCOMMONTERMIN.svg" alt=""><div class="cap">NEWCOMMONTERMIN</div></div>
+</div>
+<h2>7. 以后怎么用</h2><ul class="rules">
+<li>出图前先读 <b>rules/规则总览.md</b> 的图面分区、位号/线号/导线截面标注、二次接线分图规则。</li>
+<li>符号从 <b>symbols/standard-symbols.dxf</b> 插入；用户 1:100 模型空间需 <b>xscale=yscale=100</b>。</li>
+<li>图框用 <b>symbols/NERIN-A2-frame.dxf</b>；图层/字体/标注按技能里的 style-profile.md。</li>
+<li>需要复核原文时用 <b>text/</b> 全文检索书名页码，或打开 <b>images/</b> 对应页图源。</li>
+<li>本机 AutoCAD 2018 调用方式见技能 references/local-cad-integration.md。</li></ul>
+<footer>本文件由 research/tools/build_local_sketch.py 生成 · 图源与全文仅作本地学习追溯，不对外分发 · 标准条文与图形版权归原作者，正式出图前须按现行标准文本复核。</footer></body></html>

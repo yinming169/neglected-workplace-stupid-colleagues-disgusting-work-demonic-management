@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 594 420" width="594mm" height="420mm">
+<title>电气制图本地 Sketch · 规则与符号草图</title>
+<rect x="0" y="0" width="594" height="420" fill="#ffffff"/>
+<rect x="10" y="10" width="574" height="400" fill="none" stroke="#000" stroke-width="0.7"/>
+<rect x="15" y="15" width="564" height="390" fill="none" stroke="#000" stroke-width="0.35"/>
+<text x="25" y="32" font-size="10" font-family="sans-serif">电气制图本地 Sketch · 基础文件深度学习成果</text>
+<text x="25" y="45" font-size="5" font-family="sans-serif">6 份 PDF / 4023 页 / 451 图源 / 670 规则线索 / 65 标准符号块</text>
+<line x1="15" y1="52" x2="579" y2="52" stroke="#000" stroke-width="0.35"/>
+<text x="25" y="66" font-size="5.2" font-family="sans-serif">开关柜：GB/T 24275-2019 结构要求</text>
+<text x="25" y="75" font-size="5.2" font-family="sans-serif">动稳定：kA/0.1s，0.1s 峰值耐受电流</text>
+<text x="25" y="84" font-size="5.2" font-family="sans-serif">试验后：外形不变 / 电气间隙爬电距离合格</text>
+<text x="25" y="93" font-size="5.2" font-family="sans-serif">主母线：MNS 四极、双铜排、同向相吸</text>
+<text x="25" y="102" font-size="5.2" font-family="sans-serif">接地故障：RS / SGR / ZS 三种检测</text>
+<text x="25" y="111" font-size="5.2" font-family="sans-serif">CT：Ki=I1/I2=N2/N1，0.2/0.5/1/3/B 级</text>
+<text x="25" y="120" font-size="5.2" font-family="sans-serif">图框：行 A-E，列 1-6，顶部功能栏</text>
+<text x="25" y="129" font-size="5.2" font-family="sans-serif">标注：位号 / 线号 / 端子号 / 导线截面</text>
+<text x="25" y="138" font-size="5.2" font-family="sans-serif">二次图：主回路 / 电流 / 电压 / 继电器分图</text>
+<text x="25" y="147" font-size="5.2" font-family="sans-serif">用户院标：NERIN A2 + 01-09 图层 + 1:100</text>
+<line x1="190" y1="55" x2="190" y2="355" stroke="#000" stroke-width="0.35"/>
+<text x="200" y="65" font-size="6" font-family="sans-serif">代表标准符号（统一库 65 块）</text>
+<rect x="200" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00227_MAKE_CONTACT.svg" x="203" y="75" width="40" height="42"/>
+<text x="202" y="123" font-size="3.4" font-family="sans-serif">IEC_S00227_MAKE_CONTACT</text>
+<rect x="253" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00229_BREAK_CONTACT.svg" x="256" y="75" width="40" height="42"/>
+<text x="255" y="123" font-size="3.4" font-family="sans-serif">IEC_S00229_BREAK_CONTACT</text>
+<rect x="306" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00230_CHANGEOVER.svg" x="309" y="75" width="40" height="42"/>
+<text x="308" y="123" font-size="3.4" font-family="sans-serif">IEC_S00230_CHANGEOVER</text>
+<rect x="359" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00243_DELAY_ON.svg" x="362" y="75" width="40" height="42"/>
+<text x="361" y="123" font-size="3.4" font-family="sans-serif">IEC_S00243_DELAY_ON</text>
+<rect x="412" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00244_DELAY_OFF.svg" x="415" y="75" width="40" height="42"/>
+<text x="414" y="123" font-size="3.4" font-family="sans-serif">IEC_S00244_DELAY_OFF</text>
+<rect x="465" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00253_MANUAL_SWITCH.svg" x="468" y="75" width="40" height="42"/>
+<text x="467" y="123" font-size="3.4" font-family="sans-serif">IEC_S00253_MANUAL_SWITCH</text>
+<rect x="518" y="72" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00254_PUSHBUTTON_NO.svg" x="521" y="75" width="40" height="42"/>
+<text x="520" y="123" font-size="3.4" font-family="sans-serif">IEC_S00254_PUSHBUTTON_NO</text>
+<rect x="200" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/IEC_S00255_PUSHBUTTON_NC.svg" x="203" y="137" width="40" height="42"/>
+<text x="202" y="185" font-size="3.4" font-family="sans-serif">IEC_S00255_PUSHBUTTON_NC</text>
+<rect x="253" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB2_DIRECTION_ARROW.svg" x="256" y="137" width="40" height="42"/>
+<text x="255" y="185" font-size="3.4" font-family="sans-serif">GB2_DIRECTION_ARROW</text>
+<rect x="306" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB2_THERMAL_ELEMENT.svg" x="309" y="137" width="40" height="42"/>
+<text x="308" y="185" font-size="3.4" font-family="sans-serif">GB2_THERMAL_ELEMENT</text>
+<rect x="359" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB3_CROSSING_NO_CONNECT.svg" x="362" y="137" width="40" height="42"/>
+<text x="361" y="185" font-size="3.4" font-family="sans-serif">GB3_CROSSING_NO_CONNECT</text>
+<rect x="412" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB3_DISCONNECTABLE_TERMINAL.svg" x="415" y="137" width="40" height="42"/>
+<text x="414" y="185" font-size="3.4" font-family="sans-serif">GB3_DISCONNECTABLE_TERMI</text>
+<rect x="465" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB3_EARTH.svg" x="468" y="137" width="40" height="42"/>
+<text x="467" y="185" font-size="3.4" font-family="sans-serif">GB3_EARTH</text>
+<rect x="518" y="134" width="46" height="54" fill="none" stroke="#d0d5dc" stroke-width="0.3"/>
+<image href="symbols/GB3_PROTECTIVE_EARTH.svg" x="521" y="137" width="40" height="42"/>
+<text x="520" y="185" font-size="3.4" font-family="sans-serif">GB3_PROTECTIVE_EARTH</text>
+<image href="images/低压成套开关设备的原理及其控制技术/p0033_96.png" x="200" y="205" width="170" height="140"/>
+<text x="200" y="350" font-size="4" font-family="sans-serif">图源 p0033_96.png</text>
+<image href="images/工业与民用配电设计手册第三版/p0401_7816.png" x="385" y="205" width="170" height="140"/>
+<text x="385" y="350" font-size="4" font-family="sans-serif">图源 p0401_7816.png</text>
+<rect x="400" y="360" width="179" height="45" fill="none" stroke="#000" stroke-width="0.5"/>
+<line x1="400" y1="375" x2="579" y2="375" stroke="#000" stroke-width="0.3"/>
+<line x1="400" y1="390" x2="579" y2="390" stroke="#000" stroke-width="0.3"/>
+<line x1="490" y1="375" x2="490" y2="405" stroke="#000" stroke-width="0.3"/>
+<text x="405" y="370" font-size="5" font-family="sans-serif">图名：电气制图规则与标准符号草图</text>
+<text x="405" y="386" font-size="4.5" font-family="sans-serif">单位：本地知识库</text>
+<text x="495" y="386" font-size="4.5" font-family="sans-serif">图号：SKETCH-001</text>
+<text x="405" y="401" font-size="4.5" font-family="sans-serif">阶段：参考</text>
+<text x="495" y="401" font-size="4.5" font-family="sans-serif">日期：2026-11-10</text>
+</svg>

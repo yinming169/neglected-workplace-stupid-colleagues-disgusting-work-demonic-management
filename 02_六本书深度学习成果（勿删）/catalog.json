@@ -1,0 +1,126 @@
+{
+  "created": "2026-11-10 08:08",
+  "target": "D:\\电气制图本地Sketch",
+  "books": {
+    "低压成套开关设备的原理及其控制技术": {
+      "pages": 445,
+      "mode": "image-dominant",
+      "figures": 76,
+      "toc": 0
+    },
+    "电气控制工程师手册": {
+      "pages": 571,
+      "mode": "image-dominant",
+      "figures": 104,
+      "toc": 324
+    },
+    "常用低压供配电设备选型与安装技术手册": {
+      "pages": 1684,
+      "mode": "text-rich",
+      "figures": 81,
+      "toc": 148
+    },
+    "GBT_24275_2019": {
+      "pages": 38,
+      "mode": "text-rich",
+      "figures": 38,
+      "toc": 0
+    },
+    "工业与民用配电设计手册第三版": {
+      "pages": 1039,
+      "mode": "text-rich",
+      "figures": 79,
+      "toc": 588
+    },
+    "电机与拖动基础": {
+      "pages": 246,
+      "mode": "image-dominant",
+      "figures": 73,
+      "toc": 239
+    }
+  },
+  "figures": 451,
+  "rule_clues": 670,
+  "symbols": 65,
+  "main_files": [
+    "电气制图Sketch.html",
+    "电气制图Sketch.svg",
+    "rules/规则总览.md",
+    "symbols/standard-symbols.dxf",
+    "symbols/NERIN-A2-frame.dxf",
+    "扫描书全文.html",
+    "rules/视觉精读笔记.md",
+    "ocr/ocr-rules.md"
+  ],
+  "key_figures": [
+    {
+      "book": "低压成套开关设备的原理及其控制技术",
+      "file": "p0033_96.png",
+      "note": "PDF p.33 动/热稳定与 MNS 四极主母线"
+    },
+    {
+      "book": "低压成套开关设备的原理及其控制技术",
+      "file": "p0089_264.png",
+      "note": "PDF p.89 RS / SGR / ZS 接地故障检测"
+    },
+    {
+      "book": "低压成套开关设备的原理及其控制技术",
+      "file": "p0221_660.png",
+      "note": "PDF p.221 电流互感器变比与准确度等级"
+    },
+    {
+      "book": "电气控制工程师手册",
+      "file": "p0064_219.jpeg",
+      "note": "PDF p.64 电动机控制图：图框分区与位号线号"
+    },
+    {
+      "book": "工业与民用配电设计手册第三版",
+      "file": "p0401_7816.png",
+      "note": "PDF p.401 备自投二次接线分图"
+    },
+    {
+      "book": "电机与拖动基础",
+      "file": "p0037_100.png",
+      "note": "PDF p.37 直流电机定子结构"
+    }
+  ],
+  "full_page_coverage": {
+    "pages": 4023,
+    "embedded_figures": 3565,
+    "index": "全页索引.html",
+    "stats": "full-index-stats.json",
+    "classes": {
+      "整页扫描/图片页": 794,
+      "其他/空白": 57,
+      "图文混排": 2147,
+      "多图页": 160,
+      "正文": 773,
+      "图形/曲线页": 91,
+      "表格/图框": 1
+    }
+  },
+  "ocr_fulltext": {
+    "pages": 55,
+    "books": {
+      "低压成套开关设备的原理及其控制技术": {
+        "pages": 55,
+        "chars": 48282,
+        "avg_conf": 0.818
+      }
+    },
+    "rules": 118,
+    "search": "扫描书全文.html",
+    "rules_doc": "ocr/ocr-rules.md",
+    "visual_notes": "rules/视觉精读笔记.md",
+    "image_tools": [
+      "PyMuPDF 页面渲染/原图提取",
+      "PIL 自动对比度",
+      "UnsharpMask 锐化",
+      "Otsu 二值化(低对比页)",
+      "投影长线图表检测",
+      "RapidOCR 中文识别",
+      "图集拼版",
+      "多模态逐页读取"
+    ]
+  }
+}

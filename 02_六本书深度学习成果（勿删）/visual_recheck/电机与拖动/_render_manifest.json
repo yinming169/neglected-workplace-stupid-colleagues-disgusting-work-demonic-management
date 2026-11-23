@@ -1,0 +1,35 @@
+{
+  "pdf": "C:/Users/Administrator/Downloads/电机与拖动基础.pdf",
+  "dpi": 150,
+  "rendered": [
+    {
+      "pdf_page": 110,
+      "file": "电机与拖动_p0110.png",
+      "width": 1044,
+      "height": 1476,
+      "dpi": 150
+    },
+    {
+      "pdf_page": 140,
+      "file": "电机与拖动_p0140.png",
+      "width": 1044,
+      "height": 1476,
+      "dpi": 150
+    },
+    {
+      "pdf_page": 180,
+      "file": "电机与拖动_p0180.png",
+      "width": 1044,
+      "height": 1476,
+      "dpi": 150
+    },
+    {
+      "pdf_page": 200,
+      "file": "电机与拖动_p0200.png",
+      "width": 1044,
+      "height": 1476,
+      "dpi": 150
+    }
+  ],
+  "skipped": []
+}

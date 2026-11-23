@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.3 23.0" width="23.3" height="23.0">
+<g fill="none" stroke="#000" stroke-width="0.40" stroke-linecap="round" stroke-linejoin="round"><line x1="9.3" y1="6.0" x2="19.3" y2="6.0"/>
+<line x1="19.3" y1="6.0" x2="19.3" y2="11.0"/>
+<line x1="19.3" y1="11.0" x2="9.3" y2="11.0"/>
+<line x1="9.3" y1="11.0" x2="9.3" y2="6.0"/>
+<line x1="14.3" y1="11.0" x2="14.3" y2="13.0"/>
+<line x1="14.3" y1="6.0" x2="14.3" y2="4.0"/>
+<text x="4.0" y="19.0" font-size="1.0" font-family="sans-serif" fill="#000" stroke="none">COIL01</text>
+<circle cx="14.3" cy="4.0" r="0.6" fill="#000" stroke="none"/>
+<circle cx="14.3" cy="13.0" r="0.6" fill="#000" stroke="none"/></g>
+</svg>

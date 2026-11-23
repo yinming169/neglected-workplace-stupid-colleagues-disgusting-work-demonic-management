@@ -1,0 +1,35 @@
+{
+  "pdf": "C:/Users/Administrator/Downloads/低压成套开关设备的原理及其控制技术.pdf",
+  "dpi": 200,
+  "rendered": [
+    {
+      "pdf_page": 250,
+      "file": "低压成套_p0250.png",
+      "width": 662,
+      "height": 995,
+      "dpi": 200
+    },
+    {
+      "pdf_page": 350,
+      "file": "低压成套_p0350.png",
+      "width": 662,
+      "height": 995,
+      "dpi": 200
+    },
+    {
+      "pdf_page": 380,
+      "file": "低压成套_p0380.png",
+      "width": 662,
+      "height": 995,
+      "dpi": 200
+    },
+    {
+      "pdf_page": 440,
+      "file": "低压成套_p0440.png",
+      "width": 662,
+      "height": 995,
+      "dpi": 200
+    }
+  ],
+  "skipped": []
+}
