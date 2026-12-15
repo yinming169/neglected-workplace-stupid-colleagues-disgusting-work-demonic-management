@@ -20,6 +20,8 @@
 - **无 CAD 开源生图 + AutoCAD 2007 原生兼容**：内置开源 [`mozman/ezdxf`](https://github.com/mozman/ezdxf)（MIT），CLI 生成的所有 `.dxf` 自动重建为 **AutoCAD 2007 (`AC1021`) + UTF-8 + `simplex.shx/gbcbig.shx`** 并通过 `doc.audit()` 零错误校验。
 - **16 项严苛几何自审**：自动检测文字重叠、文字压线、导线穿框、悬空引脚、图框越界及防卡死字体编码配置。
 
+**按指定主库出图**：[逐块来源清单与严格渲染](references/approved-symbol-rendering.md)。该入口不对缺失符号做自动回退。
+
 ## 快速开始
 
 ### 1. 环境准备

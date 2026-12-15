@@ -297,6 +297,16 @@ def main():
     p_exp.add_argument("--version", default="R2007", choices=["R12", "R2000", "R2004", "R2007", "R2010", "R2018"])
     p_exp.set_defaults(func=cmd_export_2007)
 
+    def cmd_approved_symbols(args):
+        from render_approved_symbols import run
+        run(args)
+
+    p_approved = sub.add_parser("render-approved-symbols", help="Render approved source blocks only")
+    p_approved.add_argument("--manifest", type=Path, required=True)
+    p_approved.add_argument("--placements", type=Path, required=True)
+    p_approved.add_argument("--out", type=Path, required=True)
+    p_approved.set_defaults(func=cmd_approved_symbols)
+
     args = parser.parse_args()
     args.func(args)
 

@@ -18,6 +18,8 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 
 ---
 
+**按指定主库原块出图**：走 [逐块来源清单与严格渲染](references/approved-symbol-rendering.md) 的 render-approved-symbols 入口。只审核原块来源及落位，不自动出完整控制回路。
+
 ## 1. 强制遵循的现行标准体系
 
 所有图纸创建与审核**必须**严格符合以下现行国际标准（IEC）与国家标准（GB/T），详见 `references/iec_gb_standards.md`：
