@@ -16,7 +16,7 @@
 - **一次图 + EPLAN 二次图双轨架构**：
   - **一次系统图**：支持 10 kV 高压柜、0.4 kV MNS 低压抽屉柜、XL-21 动力柜、变频柜、壁挂箱及手绘一次草图转化（内置断路器断口与 MNS 接插件硬性修正）。
   - **EPLAN 二次原理图与成套报表**：复刻 EPLAN Electric P8 规范（顶部 `0~9` 十列栅格、底部通栏标题栏、跨页中断箭头、触点映像表、端子排穿透虚线），并支持生成端子图表、封面、目录、部件汇总表、箱柜清单与电缆总览。
-- **融合标准符号库 + 875 个 EPLAN 矢量索引**：`symbols/standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf`（实含 129 个非匿名符号块，预载模板 `NERIN-A2-frame-ready.dxf` 含 132 块）+ 875 个 EPLAN 符号元数据索引，支持通过 `scripts/mengge_sdb_parser.py --sdb` 导入新 `.sdb` 库。
+- **主库只认用户提供的 EPLAN 原库和猛哥库**：制图遵循 IEC 和用户确认的 EPLAN 模板，额外符号单独维护。融合 DXF 和预载模板只是旧引擎兼容资产，未逐件溯源的输出仅供审阅。见[图库分区](references/eplan_symbol_and_frame_master.md)。
 - **无 CAD 开源生图 + AutoCAD 2007 原生兼容**：内置开源 [`mozman/ezdxf`](https://github.com/mozman/ezdxf)（MIT），CLI 生成的所有 `.dxf` 自动重建为 **AutoCAD 2007 (`AC1021`) + UTF-8 + `simplex.shx/gbcbig.shx`** 并通过 `doc.audit()` 零错误校验。
 - **16 项严苛几何自审**：自动检测文字重叠、文字压线、导线穿框、悬空引脚、图框越界及防卡死字体编码配置。
 
@@ -79,9 +79,9 @@ electrical-cad-skill/
 │   ├── eplan_forms_and_terminals_spec.md  # EPLAN 端子图表、封面、目录与成套清单规范
 │   └── circuit_ir_schema.json             # 文字/照片转 CAD 统一 IR JSON Schema
 ├── symbols/
-│   ├── standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf  # 129 块融合符号库
+│   ├── standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf  # 旧引擎融合兼容资产
 │   ├── NERIN-A2-frame.dxf                              # 院标 A2 空白图框
-│   ├── NERIN-A2-frame-ready.dxf                        # 预载 132 块符号的 A2 模板
+│   ├── NERIN-A2-frame-ready.dxf                        # 旧引擎 A2 预载模板
 │   ├── mengge_symbol_catalog.json                      # 875 个 EPLAN 符号矢量索引
 │   ├── eplan_master_library_index.json                 # 符号库与图框总索引
 │   └── electrical_circuit_patterns.json                # 典型回路模板配置

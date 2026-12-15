@@ -185,26 +185,36 @@ def audit_dxf_strict(dxf_path: Path, placed_pins=None, protected_boxes=None, ext
         "R01_EPLAN_0至9十列格栅": all(str(c) in [t["text"] for t in texts] for c in range(10)),
         "R02_底部通栏EPLAN标题栏": ("设计 Design" in all_text_str and "柜号 Cabinet" in all_text_str and "北京海德自动化" in all_text_str),
         "R03_源与目的跨页中断箭头": (len(solids) >= 2 and "/" in all_text_str),
-        "R04_猛哥专用符号库原生图元调用": (len(circles) + len(arcs) >= 6 and len(lines) >= 120),
+        "R04_猛哥专用符号库原生图元调用": None,
         "R05_元器件精确引脚号标注": any(k in [t["text"] for t in texts] for k in ["1", "2", "13", "14", "A1", "A2", "L1"]),
         "R06_触点映像或跨页索引标注": ("/" in all_text_str),
         "R07_虚线端子排或等电位连线": (len(dashed_lines) >= 2),
         "R08_主控粗细图层分离": any("02_粗实线" in ln["layer"] for ln in lines) and any("01_细实线" in ln["layer"] for ln in lines),
-        "R09_预置118个CAD与猛哥符号块": (len(blocks) >= 115 and any(b.startswith("MENGGE_") for b in blocks)),
+        "R09_预置118个CAD与猛哥符号块": None,
         "R10_防卡死字体与编码配置": ("gbcbig.shx" in raw_txt and ("AC1021" in raw_txt or "ANSI_936" in raw_txt or "UTF-8" in raw_txt) and "hzdx.shx" not in raw_txt),
         "R11_零文字重叠(Text_Overlap=0)": (len(tt_overlaps) == 0),
         "R12_零文字压线(Text_Line_Collision=0)": (len(tl_collisions) == 0),
-        "R13_零导线穿框(Wire_Piercing=0)": (len(pierced_boxes) == 0),
-        "R14_零悬空引脚(Dangling_Pins=0)": (len(dangling) == 0),
+        "R13_零导线穿框(Wire_Piercing=0)": (len(pierced_boxes) == 0) if protected_boxes and wires_to_check else None,
+        "R14_零悬空引脚(Dangling_Pins=0)": (len(dangling) == 0) if placed_pins and lines else None,
         "R15_零图框越界(Out_Of_Bounds=0)": (len(oob) == 0),
-        "R16_电气保护与PE接地完整性": ("PE" in all_text_str),
+        "R16_电气保护与PE接地完整性": None,
     }
 
-    passed = sum(1 for v in checks.values() if v)
+    passed = sum(v is True for v in checks.values())
+    not_checked = [k for k, v in checks.items() if v is None]
     return {
         "file": dxf_path.name,
         "score": f"{passed}/{len(checks)}",
         "all_passed": passed == len(checks),
+        "not_checked": not_checked,
+        "review_only": True,
+        "acceptance_scope": "Template/geometry heuristics only; not IEC compliance, block provenance, or electrical sign-off.",
+        "missing_evidence": {
+            "R04/R09": "No per-instance approved EPLAN/Mengge source and symbol-variant mapping.",
+            "R13": "Protected symbol geometry and wire evidence required.",
+            "R14": "Actual placed-pin coordinates and wire evidence required.",
+            "R16": "No circuit/PE connectivity evidence; PE text is not a connectivity check.",
+        },
         "checks": checks,
         "defects": {
             "text_text_overlaps": tt_overlaps[:10],

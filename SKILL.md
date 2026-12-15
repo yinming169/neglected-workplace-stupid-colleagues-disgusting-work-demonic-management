@@ -1,6 +1,6 @@
 ---
 name: electrical-cad-skill
-description: 将自然语言描述、手绘草图或电气图纸照片转化为符合现行 IEC 标准（IEC 60617 / IEC 81346-2 / IEC 61082-1 / IEC 61439-1）与国家标准（GB/T 4728 / GB/T 5094.2-2018 / GB/T 6988.1-2024 / GB/T 7251.1-2023 / GB/T 24275-2019）的标准 CAD 电气图纸（.dxf / .dwg / .pdf）。支持“一次配电系统图 + EPLAN 规范二次原理图”双轨制图及 EPLAN 端子图表/成套清单生成，内置 129 块融合符号库（模板预载 132 块）、875 个 EPLAN 符号矢量索引与 16 项几何/规范自动审查，兼容 Claude、DeepSeek、GLM、Kimi、Cursor 及 Codex 直接调用。
+description: 将自然语言描述、手绘草图或电气图纸照片转化为符合现行 IEC 标准（IEC 60617 / IEC 81346-2 / IEC 61082-1 / IEC 61439-1）与国家标准（GB/T 4728 / GB/T 5094.2-2018 / GB/T 6988.1-2024 / GB/T 7251.1-2023 / GB/T 24275-2019）的标准 CAD 电气图纸（.dxf / .dwg / .pdf）。支持“一次配电系统图 + EPLAN 规范二次原理图”双轨制图及 EPLAN 端子图表/成套清单生成，以用户提供的 EPLAN／猛哥库为主源，其他符号隔离，提供图面自审，兼容 Claude、DeepSeek、GLM、Kimi、Cursor 及 Codex 直接调用。
 ---
 
 # 电气制图标准 Skill（IEC / GB + EPLAN 双轨引擎 v4）
@@ -9,15 +9,12 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 
 ---
 
-## 0. 最高优先级绘图与符号基准（EPLAN 样图 + EPLAN 符号库）
+## 0. IEC／EPLAN 制图与指定主图库（强制）
 
-- **绘制方式基准**：所有电气原理图与二次控制图的图面布局、顶部 `0~9` 十列栅格、底部通栏标题栏、跨页中断箭头、线圈下方触点映像表、导轨端子排穿透虚线及器件引脚编号，**必须严格参考本仓库提供的 EPLAN 样图**（`examples/pdf/EPLAN工业标准自训练样图集_6页全套.pdf`、`examples/pdf/一次与二次双轨规范样图集_6张全套_断路器修正版.pdf`）。
-- **图形符号三级优先级**（详见 `references/eplan_symbol_and_frame_master.md`）：
-  1. **一级主库（默认首选）**：`猛哥专用符号库`（`symbols/mengge_symbol_catalog.json`、`symbols/standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf`、`examples/pdf/猛哥专用符号库_30个专属符号图谱.pdf`）中的原生矢量符号与 4 mm 模数引脚定义；
-  2. **二级辅库**：`IEC_symbol` / `IEC_single_symbol` / `GB_symbol` / `GB_single_symbol`；
-  3. **三级系统库**：`SPECIAL` / `GRAPHICS`（跨页中断点、端子/电缆/屏蔽/盖板图形符号）；
-  4. **禁用黑名单**：原则上禁止调用 17 个历史非标 CAD 块（`CCSYM*`、`DYDQ0201`、`COIL01` 等）。
-- **后续符号库同步**：如用户提供新的 EPLAN `.sdb` 符号库（解压后 `.eod` 目录），须先用 `scripts/mengge_sdb_parser.py --sdb <目录> --out-dir symbols/` 解析同步。
+- **制图依据：** [IEC 60617](https://webstore.iec.ch/en/publication/2723) 管图形符号语义，[IEC 61082-1](https://webstore.iec.ch/en/publication/4469) 管电气图样与文件表达。位号按项目约定的 IEC 81346 及适用国标核对。EPLAN P8 负责具体画法：连接点、符号变体、位号、[跨页引用](https://www.eplan.help/en-US/Infoportal/Content/Plattform/2025/Content/htm/interruptionpointgui_k_darstellungabbruchstellen.htm)和触点映像按用户确认的 EPLAN 样图核对。0–9 列、4 mm 模数和标题栏是所选样图的模板设置，不宣称 IEC 一律如此。实际针脚以器件资料为准。
+- **主库仅两套：用户提供的 EPLAN 原库、猛哥专用库。** 一次图先查用户 EPLAN 单线分库；二次控制元件优先查匹配的猛哥块，再查用户 EPLAN 多线分库；跨页等系统符号只用用户 EPLAN 原库中已确认分库。逐件查来源、变体、功能、端子和连接点；不能仅凭 IEC／GB／PRIM 或其他块名前缀认定来源。
+- **补充图库独立。** 历史、自绘、第三方或来源不明的块在单独目录／仓库保存，不纳入主库，不自动预载或回退。主库缺项先标待核；用户明确确认特定备选时仅记录为本项目例外，不能混入主库。已识别的历史非标块禁用于新图。
+- **旧兼容资产不可当正式主库。** 旧融合 DXF、预载模板和历史样图只供兼容及复现；剩余块未逐件溯源前，不得作为默认选块库。旧 CLI 输出在来源及电气校审未核准之前只供审阅。新提供的 .sdb／.eod 先解析到隔离目录核对，再更新主库索引；未经授权不公开发布原始资源。详见[图库分区规则](references/eplan_symbol_and_frame_master.md)。
 
 ---
 
@@ -38,8 +35,8 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 
 | 轨道 | 适用图纸类型 | 基准图框与布局 | 符号基准 |
 | :--- | :--- | :--- | :--- |
-| **轨道 A：电气一次图** (`primary`) | 10 kV / 6 kV 高压系统图、0.4 kV MNS/GGD 低压配电系统图、XL-21 动力柜、变频柜、壁挂配电箱、手绘一次草图 | A2 工程设计院一次系统图框（右侧会签/标题栏 + 顶部 3 行柜体表 + 底部 2/6 行对齐负荷表，无 0–9 列号） | `symbols/standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf` 中的 `PRIM_*` + `IEC_*` / `GB*` 块 |
-| **轨道 B：电气二次图** (`secondary`) | 电机起动/互锁控制原理图、PLC DI/DO/AI/AO 接线图、水泵/阀门控制箱、EPLAN 多页原理图 | **EPLAN Electric P8 工业标准图框**（顶部 `0~9` 十列栅格 + 底部通栏标题栏 + `=高层代号/+位置代号` + 跨页中断箭头 + 触点映像表） | `symbols/standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf` + `symbols/mengge_symbol_catalog.json`（EPLAN 符号库基准） |
+| **轨道 A：电气一次图** (`primary`) | 10 kV / 6 kV 高压系统图、0.4 kV MNS/GGD 低压配电系统图、XL-21 动力柜、变频柜、壁挂配电箱、手绘一次草图 | A2 工程设计院一次系统图框（右侧会签/标题栏 + 顶部 3 行柜体表 + 底部 2/6 行对齐负荷表，无 0–9 列号） | 用户 EPLAN 原库的单线分库及经确认的匹配变体 |
+| **轨道 B：电气二次图** (`secondary`) | 电机起动/互锁控制原理图、PLC DI/DO/AI/AO 接线图、水泵/阀门控制箱、EPLAN 多页原理图 | **EPLAN Electric P8 工业标准图框**（顶部 `0~9` 十列栅格 + 底部通栏标题栏 + `=高层代号/+位置代号` + 跨页中断箭头 + 触点映像表） | 猛哥专用库优先，再查用户 EPLAN 多线／系统分库 |
 
 ---
 
@@ -84,7 +81,7 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
      ```
 4. **（可选）扩展导入新的 EPLAN `.sdb` 符号库**
    ```bash
-   python scripts/mengge_sdb_parser.py --sdb path/to/extracted_sdb_dir --out-dir symbols/
+   python scripts/mengge_sdb_parser.py --sdb path/to/extracted_sdb_dir --out-dir scratch/symbol-review/
    ```
 
 ### 3.1 EPLAN 二次原理图：绘制与校审八步
@@ -94,7 +91,7 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 1. **读图、拆分回路。** 从原图、手稿或需求中提取器件位号、型号、端子、线号与电位。区分主回路、控制电源、启停与保护、状态反馈、通信。看不清或未确认的字段标 `?`，并记入审查报告，不凭经验补齐。
 2. **逐状态核对控制逻辑。** 依次检查待机、启动、自保、停止、急停、故障、复位及恢复供电。分别记录触点在参考状态下的 NO／NC、线圈得失电后的实际动作、DCS 最终收到的信号；不能用其中一个状态推断另外两个。未确认的安全功能或复电行为标为待核。
 3. **按实际型号核对端子。** 换品牌、型号或选件时，按设备手册、参数配置和原图逐点建立新旧端子对照。核对控制供电、STOP／RUN、故障／运行、内置或外置旁路、触点形式及输入输出的电气类型，不套用旧设备的脚号或把可配置输出当固定功能。
-4. **按库选用原生符号。** 按第 0 节顺序检索：猛哥专用符号库优先，其次 IEC／GB 辅库，跨页中断点和专用图形按需用 EPLAN 系统库。匹配的库块直接使用，不重画、不混用；核对引脚编号和 4 mm 模数连接点。无匹配项时记录依据和待核事项，不以相似外观代替正确引脚。
+4. **按库选用原生符号。** 按第 0 节检索两套主库；合适的原块直接使用，不重画、不混用。核对来源及符号变体、端子和连接点。未匹配或未经批准的外部备选标待核。
 5. **按 EPLAN 样图排版。** 顶部 `0–9` 十列、底部通栏标题栏；电位母线横向排布，控制支路纵向对齐，导线横平竖直。保留能顺着追线的整体结构；空间不够按功能分页，并补齐跨页引用，不靠压缩间距硬塞。
 6. **统一位号和交叉引用。** 同一器件的线圈和各触点使用同一位号，标注实际引脚。线圈下方的触点映像表按样图布置，NO 在左、NC 在右，核对页号和列号；跨页中断点两端的电位名及来源／去向必须互相对应。
 7. **标清柜内外接口。** 标注端子排号、端子号、柜内／柜外和信号去向。控制电源、DCS 干接点、4–20 mA 回路及 RS‑485 分别追线；逐项核对电源及回线、信号极性／公共端与屏蔽处理依据，不能因画在同一个端子排上就把它们视为同一电位。
@@ -153,10 +150,10 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
 
 - `references/iec_gb_standards.md` — 现行 IEC / 国标条款与选型校核手册
 - `references/dual_track_spec.md` — 一次图 vs EPLAN 二次图双轨制图细则
-- `references/eplan_symbol_and_frame_master.md` — EPLAN 符号库三级优先级与精选图框目录
+- `references/eplan_symbol_and_frame_master.md` — 主图库来源、补充图库隔离与图框目录
 - `references/eplan_forms_and_terminals_spec.md` — EPLAN 端子图表、封面、目录与成套清单规范
 - `references/circuit_ir_schema.json` — 文字/照片转 CAD 统一中间表示（IR）结构定义
-- `symbols/` — 129 块融合符号 DXF（`standard-symbols-IEC-EPLAN-PRIM-MENGGE-134.dxf`）、132 块预载 A2 模板（`NERIN-A2-frame-ready.dxf`）、875 个 EPLAN 符号矢量索引与图框索引 JSON
+- `symbols/` — 旧引擎兼容资产及符号／图框索引，不是来源白名单。
 - `scripts/` — 跨平台 Python 统一 CLI、双轨生图、EPLAN 报表、AutoCAD 2007 导出、16 项自审、`.sdb` 解析与 AutoCAD 核心桥接脚本
 - `examples/` — IR 示例、`examples/pdf/` 4 份核心规范样图 PDF 与 `examples/dxf/` 11 份标准样图 DXF
 - `prompts/universal_system_prompt.md` — 供 DeepSeek / Kimi / GLM / Claude 网页端直接复制使用的单文件提示词

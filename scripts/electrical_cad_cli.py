@@ -144,6 +144,9 @@ def cmd_generate(args):
         "dxf_version": export_info["dxfversion"],
         "ezdxf_audit_errors": export_info["audit_errors"],
         "ir": ir,
+        "review_only": True,
+        "symbol_source_status": "unverified_compatibility_template",
+        "release_status": "pending_symbol_provenance_and_electrical_review",
     }
 
     if args.pdf:
