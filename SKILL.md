@@ -3,6 +3,9 @@ name: electrical-cad-skill
 description: 将自然语言描述、手绘草图或电气图纸照片转化为符合现行 IEC 标准（IEC 60617 / IEC 81346-2 / IEC 61082-1 / IEC 61439-1）与国家标准（GB/T 4728 / GB/T 5094.2-2018 / GB/T 6988.1-2024 / GB/T 7251.1-2023 / GB/T 24275-2019）的标准 CAD 电气图纸（.dxf / .dwg / .pdf）。支持“一次配电系统图 + EPLAN 规范二次原理图”双轨制图及 EPLAN 端子图表/成套清单生成，以用户提供的 EPLAN／猛哥库为主源，其他符号隔离，提供图面自审，兼容 Claude、DeepSeek、GLM、Kimi、Cursor 及 Codex 直接调用。
 ---
 
+负责一次系统图、二次原理图及其报表。物理端子接线图交给 schematic-to-wiring-dxf，柜体机械图交给 switchgear-enclosure。 多项交付联动时，若已安装 electrical-engineering-master，按其流程共享项目数据。以项目版本、柜号和位号核对型号、来源及复核状态，冲突项单列，勿覆盖原始记录。单项任务可独立执行。
+
+
 # 电气制图标准 Skill（IEC / GB + EPLAN 双轨引擎 v4）
 
 本 Skill 用于将**文字需求**、**手绘草图照片**或**既有图纸扫描件**转化为可直接用于工程评审与 AutoCAD / EPLAN 协同的标准化 `.dxf` / `.dwg` / `.pdf` 电气图纸，并自动输出 16 项几何与规范自审报告。
@@ -54,28 +57,7 @@ description: 将自然语言描述、手绘草图或电气图纸照片转化为�
    - 若为**文字需求**：直接调用统一 CLI（自动解析功率、变压器容量、`Ku` 起动判据、电流、断路器与电缆规格），或先按 `references/circuit_ir_schema.json` 输出结构化 IR JSON。
    - 若为**照片 / 手绘草图 / PDF 截图**：先确认方向（0°/90°/180°/270°），过滤水印，按 `references/circuit_ir_schema.json` 提取拓扑、器件位号、型号规格、端子/线号及不确定字段（标 `?`），保存为 `circuit_ir.json`。
 2. **调用统一 CLI 生成 DXF + PDF 预览 + 自动自审**
-   ```bash
-   # 环境自检（检查 Python 依赖、符号库、模板与中文字体）
-   python scripts/electrical_cad_cli.py check-env
-
-   # 方式 1：自然语言一键出图（支持直接起动/星三角/自耦/软起/变频/双电源ATSE）
-   python scripts/electrical_cad_cli.py generate      --text "37kW风机星三角起动，变压器容量800kVA，带急停和运行指示"      --out output/y_delta.dxf --pdf --audit
-
-   # 方式 2：基于多模态 AI 解析出的 IR JSON 出图
-   python scripts/electrical_cad_cli.py generate      --json examples/sample_ir_star_delta.json      --out output/from_ir.dxf --pdf --audit
-
-   # 方式 3：生成全套一次+二次双轨规范样图
-   python scripts/electrical_cad_cli.py samples --track all --out-dir output/samples
-
-   # 方式 4：对任意已有 DXF 执行 16 项严苛规范自审
-   python scripts/electrical_cad_cli.py audit --dxf output/y_delta.dxf --mode secondary
-
-   # 方式 5：生成 EPLAN 规范端子图表、封面、目录与成套清单（AutoCAD 2007 DXF）
-   python scripts/electrical_cad_cli.py report --type terminal --json data.json --out output/terminal.dxf
-
-   # 方式 6：将任意 DXF 重建为 AutoCAD 2007 (AC1021) 零错兼容格式
-   python scripts/electrical_cad_cli.py export-2007 input.dxf --out output/compat_2007.dxf
-   ```
+   先读[命令示例](cli-guide.md)，执行 check-env，再按输入选择生成与审图命令。
 3. **（可选）调用本机 AutoCAD 2018+ 控制台核心直出 `.dwg`**
    - 仅限已安装 AutoCAD 的 Windows 环境，通过 `accoreconsole.exe` 无界面执行（禁止 GUI 点击）：
      ```bash
